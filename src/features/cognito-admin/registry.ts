@@ -14,6 +14,12 @@ const registrations = [
     poolName: "prodexy-prod-oficina-mais-users",
     poolScope: "product" as const,
   },
+  {
+    projectId: "espaco-soni",
+    poolId: "us-east-1_X8bWl2y2H",
+    poolName: "prodexy-prod-espaco-soni-users",
+    poolScope: "project" as const,
+  },
 ] as const;
 
 export function getCognitoAdminTargets(): CognitoAdminTarget[] {

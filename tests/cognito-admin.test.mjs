@@ -63,6 +63,7 @@ test("organiza Authentication pelo mesmo projeto e database do explorador", () =
   assert.deepEqual(projects.map((project) => [project.id, project.databaseName]), [
     ["ph-outlet", "prodexy_ph_outlet"],
     ["oficina-mais", "prodexy_oficina_mais"],
+    ["espaco-soni", "prodexy_espaco_soni"],
   ]);
 
   const registrySource = readFileSync(
@@ -71,5 +72,6 @@ test("organiza Authentication pelo mesmo projeto e database do explorador", () =
   );
   assert.match(registrySource, /projectId: "ph-outlet"[\s\S]*poolScope: "shared-dedicated"/);
   assert.match(registrySource, /projectId: "oficina-mais"[\s\S]*poolScope: "product"/);
+  assert.match(registrySource, /projectId: "espaco-soni"[\s\S]*poolId: "us-east-1_X8bWl2y2H"[\s\S]*poolScope: "project"/);
   assert.match(registrySource, /from "\.\.\/database-explorer\/registry"/);
 });

@@ -29,6 +29,13 @@ const integrations: Record<string, ServerIntegration> = {
     user: "prodexy_sistema_sql_executor",
     passwordReference: "PRODEXY_SISTEMA_SQL_EXECUTOR_DB_PASSWORD",
   },
+  "espaco-soni": {
+    projectId: "espaco-soni",
+    host: "db02.prodexylabs.com",
+    database: "prodexy_espaco_soni",
+    user: "prodexy_sistema_sql_executor",
+    passwordReference: "PRODEXY_SISTEMA_SQL_EXECUTOR_DB_PASSWORD",
+  },
 };
 
 const poolStore = globalThis as typeof globalThis & { prodexyDatabaseExplorerPools?: Map<string, Pool> };

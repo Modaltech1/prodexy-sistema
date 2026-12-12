@@ -5,7 +5,7 @@ export type CognitoAdminTarget = {
   nodeName: string;
   poolId: string;
   poolName: string;
-  poolScope: "shared-dedicated" | "product";
+  poolScope: "shared-dedicated" | "product" | "project";
 };
 
 export type CognitoUserSummary = {

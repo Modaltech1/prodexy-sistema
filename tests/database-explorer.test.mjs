@@ -10,10 +10,12 @@ import { buildDeleteRowsQuery } from "../src/features/database-explorer/row-acti
 
 test("registra os databases AWS sem fingir que já estão conectados", () => {
   const { projects } = getRegisteredDatabaseProjects();
-  assert.deepEqual(projects.map((project) => project.id), ["ph-outlet", "oficina-mais"]);
+  assert.deepEqual(projects.map((project) => project.id), ["ph-outlet", "oficina-mais", "espaco-soni"]);
   assert.equal(projects[0].databaseName, "prodexy_ph_outlet");
   assert.equal(projects[1].databaseName, "prodexy_oficina_mais");
   assert.equal(projects[1].nodeName, "prodexy-prod-db-node-02");
+  assert.equal(projects[2].databaseName, "prodexy_espaco_soni");
+  assert.equal(projects[2].nodeName, "prodexy-prod-db-node-02");
   for (const project of projects) {
     assert.equal(project.connectionState, "pending");
     assert.equal(project.tableCount, null);
@@ -34,6 +36,8 @@ test("lookup explícito não conecta projeto desconhecido e devolve cópia", () 
   first.projectName = "alterado";
   assert.equal(getRegisteredDatabaseProject("ph-outlet")?.projectName, "PH Outlet");
   assert.equal(getRegisteredDatabaseProject("oficina-mais")?.projectName, "Oficina Mais");
+  assert.equal(getRegisteredDatabaseProject("espaco-soni")?.projectName, "Espaço Soni");
+  assert.equal(getTableDataPolicy("espaco-soni", "public", "responsaveis"), null);
 });
 
 test("inventário público não contém campos de credencial", () => {

@@ -21,6 +21,15 @@ const registeredProjects: readonly DatabaseProject[] = [
     connectionState: "pending",
     tableCount: null,
   },
+  {
+    id: "espaco-soni",
+    projectName: "Espaço Soni",
+    databaseName: "prodexy_espaco_soni",
+    provider: "PostgreSQL AWS",
+    nodeName: "prodexy-prod-db-node-02",
+    connectionState: "pending",
+    tableCount: null,
+  },
 ];
 
 export function getRegisteredDatabaseProjects(): DatabaseInventoryResponse {

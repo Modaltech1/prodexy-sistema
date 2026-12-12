@@ -22,6 +22,11 @@ const integrations: Record<string, SqlIntegration> = {
     host: "db02.prodexylabs.com",
     database: "prodexy_oficina_mais",
   },
+  "espaco-soni": {
+    projectId: "espaco-soni",
+    host: "db02.prodexylabs.com",
+    database: "prodexy_espaco_soni",
+  },
 };
 
 const passwordReference = "PRODEXY_SISTEMA_SQL_EXECUTOR_DB_PASSWORD";
