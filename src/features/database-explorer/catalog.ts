@@ -47,6 +47,8 @@ export const catalogQueries = {
     JOIN pg_catalog.pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = 'public' AND c.relkind IN ('r', 'p', 'v', 'm')
     ORDER BY n.nspname, c.relname, con.conname`,
+  migrationsTableExists: `
+    SELECT pg_catalog.to_regclass('public.migracoes_schema') IS NOT NULL AS exists`,
   migrations: `
     SELECT migration.versao AS version,
       COALESCE(

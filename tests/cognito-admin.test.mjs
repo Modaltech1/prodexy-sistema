@@ -75,3 +75,8 @@ test("organiza Authentication pelo mesmo projeto e database do explorador", () =
   assert.match(registrySource, /projectId: "espaco-soni"[\s\S]*poolId: "us-east-1_X8bWl2y2H"[\s\S]*poolScope: "project"/);
   assert.match(registrySource, /from "\.\.\/database-explorer\/registry"/);
 });
+
+test("usuário criado pelo administrador nasce com e-mail verificado", () => {
+  const serverSource = readFileSync(new URL("../src/features/cognito-admin/server.ts", import.meta.url), "utf8");
+  assert.match(serverSource, /AdminCreateUserCommand\(\{[\s\S]*\{ Name: "email_verified", Value: "true" \}[\s\S]*DesiredDeliveryMediums/);
+});

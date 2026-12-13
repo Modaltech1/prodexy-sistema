@@ -92,7 +92,12 @@ export async function createCognitoUser(targetId: string, email: string) {
   await client.send(new AdminCreateUserCommand({
     UserPoolId: target.poolId,
     Username: email,
-    UserAttributes: [{ Name: "email", Value: email }],
+    // O e-mail é informado pelo administrador da plataforma; marcar como verificado
+    // é uma declaração administrativa de confiança no endereço (AWS_GUIDE, Fase 7).
+    UserAttributes: [
+      { Name: "email", Value: email },
+      { Name: "email_verified", Value: "true" },
+    ],
     DesiredDeliveryMediums: ["EMAIL"],
   }));
 }

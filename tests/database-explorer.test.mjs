@@ -187,6 +187,12 @@ test("catálogo aceita os dois nomes históricos da data de migration", () => {
   assert.doesNotMatch(catalogQueries.migrations, /ORDER BY aplicada_em/);
 });
 
+test("catálogo não depende da tabela de migrations existir", () => {
+  assert.match(catalogQueries.migrationsTableExists, /to_regclass\('public\.migracoes_schema'\)/);
+  const serverSource = readFileSync(new URL("../src/features/database-explorer/server/catalog.ts", import.meta.url), "utf8");
+  assert.match(serverSource, /migrationsTable\.rows\[0\]\?\.exists \? await client\.query\(catalogQueries\.migrations\) : \{ rows: \[\] \}/);
+});
+
 test("SQL Editor exibe o último resultado tabular sem abas por comando", () => {
   const command = { command: "CREATE", rowCount: null, columns: [], rows: [] };
   const rows = { command: "SELECT", rowCount: 1, columns: ["id", "dados"], rows: [{ id: 1, dados: { ativo: true } }] };

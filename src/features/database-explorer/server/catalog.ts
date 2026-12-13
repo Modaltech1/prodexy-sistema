@@ -90,7 +90,10 @@ export async function readDatabaseCatalog(projectId: string): Promise<DatabaseCa
     const columns = await client.query(catalogQueries.columns);
     const indexes = await client.query(catalogQueries.indexes);
     const constraints = await client.query(catalogQueries.constraints);
-    const migrations = await client.query(catalogQueries.migrations);
+    // Nem todo projeto usa a tabela de controle `public.migracoes_schema`;
+    // sem ela, o catálogo continua disponível e apenas não lista migrations.
+    const migrationsTable = await client.query(catalogQueries.migrationsTableExists);
+    const migrations = migrationsTable.rows[0]?.exists ? await client.query(catalogQueries.migrations) : { rows: [] };
     return assembleCatalog(projectId, integration.database, {
       tables: tables.rows,
       summary: summary.rows,
