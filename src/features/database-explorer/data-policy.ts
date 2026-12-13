@@ -51,6 +51,26 @@ const oficinaMaisPolicies = {
   veiculos: policy("veiculos", ["id", "tenant_id", "cliente_id", "placa", "marca", "modelo", "ano", "cor", "km_atual", "observacoes", "tem_seguro", "criado_em", "atualizado_em"], ["id"], ["placa", "marca", "modelo", "cor"], "placa", "asc", false),
 } satisfies Record<string, TableDataPolicy>;
 
+// Espaço Soni: todas as tabelas e colunas do schema canônico, somente leitura
+// (registros de contrato e financeiros não são apagados).
+const espacoSoniPolicies = {
+  responsaveis: policy("responsaveis", ["id", "nome", "cpf", "email", "celular", "cognito_sub", "criado_em"], ["id"], ["nome", "cpf", "email", "celular", "cognito_sub"], "criado_em", "desc", false),
+  alunos: policy("alunos", ["id", "nome", "cpf", "nascimento", "cep", "rua", "numero", "complemento", "bairro", "cidade", "uf", "criado_em"], ["id"], ["nome", "cpf", "cep", "rua", "numero", "complemento", "bairro", "cidade", "uf"], "criado_em", "desc", false),
+  aluno_responsavel: policy("aluno_responsavel", ["aluno_id", "responsavel_id"], ["aluno_id", "responsavel_id"], [], "aluno_id", "asc", false),
+  usuarios_admin: policy("usuarios_admin", ["id", "nome", "email", "cognito_sub", "ativo", "criado_em"], ["id"], ["nome", "email", "cognito_sub"], "criado_em", "desc", false),
+  professores: policy("professores", ["id", "nome", "ativo", "criado_em"], ["id"], ["nome"], "criado_em", "desc", false),
+  turmas: policy("turmas", ["id", "ano", "nome"], ["id"], ["nome"], "nome", "asc", false),
+  turma_professores: policy("turma_professores", ["turma_id", "professor_id"], ["turma_id", "professor_id"], [], "turma_id", "asc", false),
+  servicos: policy("servicos", ["id", "nome", "ativo"], ["id"], ["nome"], "nome", "asc", false),
+  matriculas: policy("matriculas", ["id", "aluno_id", "ano", "turma_id", "periodo_meses", "situacao", "exige_assinatura", "solicitada_por", "solicitada_em", "aprovada_por", "aprovada_em", "motivo", "encerrada_em"], ["id"], ["situacao", "motivo"], "solicitada_em", "desc", false),
+  matricula_servicos: policy("matricula_servicos", ["matricula_id", "servico_id", "valor"], ["matricula_id", "servico_id"], [], "matricula_id", "asc", false),
+  contrato_versoes: policy("contrato_versoes", ["versao", "texto", "hash", "criada_por", "criada_em"], ["versao"], ["texto", "hash", "criada_por"], "criada_em", "desc", false),
+  assinaturas: policy("assinaturas", ["id", "matricula_id", "responsavel_id", "versao", "documento", "documento_hash", "assinado_em", "ip", "dispositivo"], ["id"], ["documento", "documento_hash", "ip", "dispositivo"], "assinado_em", "desc", false),
+  horarios: policy("horarios", ["id", "professor_id", "dia", "inicio", "fim", "vagas"], ["id"], [], "id", "asc", false),
+  aluno_horarios: policy("aluno_horarios", ["aluno_id", "horario_id"], ["aluno_id", "horario_id"], [], "aluno_id", "asc", false),
+  push_tokens: policy("push_tokens", ["token", "responsavel_id", "plataforma", "atualizado_em"], ["token"], ["token", "plataforma"], "atualizado_em", "desc", false),
+} satisfies Record<string, TableDataPolicy>;
+
 function policy(table: string, columns: readonly string[], keyColumns: readonly string[], searchableColumns: readonly string[], defaultSort: string, defaultDirection: "asc" | "desc" = "asc", deleteEnabled = true): TableDataPolicy {
   return { schema: "public", table, columns, keyColumns, searchableColumns, defaultSort, defaultDirection, deleteEnabled };
 }
@@ -59,6 +79,7 @@ export function getTableDataPolicy(projectId: string, schema: string, table: str
   if (schema !== "public") return null;
   if (projectId === "ph-outlet") return phPolicies[table as keyof typeof phPolicies] ?? null;
   if (projectId === "oficina-mais") return oficinaMaisPolicies[table as keyof typeof oficinaMaisPolicies] ?? null;
+  if (projectId === "espaco-soni") return espacoSoniPolicies[table as keyof typeof espacoSoniPolicies] ?? null;
   return null;
 }
 
@@ -68,4 +89,8 @@ export function getPhDataPolicies(): readonly TableDataPolicy[] {
 
 export function getOficinaMaisDataPolicies(): readonly TableDataPolicy[] {
   return Object.values(oficinaMaisPolicies);
+}
+
+export function getEspacoSoniDataPolicies(): readonly TableDataPolicy[] {
+  return Object.values(espacoSoniPolicies);
 }

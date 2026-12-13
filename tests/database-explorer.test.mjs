@@ -4,7 +4,7 @@ import test from "node:test";
 import { getRegisteredDatabaseProject, getRegisteredDatabaseProjects } from "../src/features/database-explorer/registry.ts";
 import { assembleCatalog, catalogQueries } from "../src/features/database-explorer/catalog.ts";
 import { buildDataQuery } from "../src/features/database-explorer/data-query.ts";
-import { getOficinaMaisDataPolicies, getTableDataPolicy } from "../src/features/database-explorer/data-policy.ts";
+import { getEspacoSoniDataPolicies, getOficinaMaisDataPolicies, getTableDataPolicy } from "../src/features/database-explorer/data-policy.ts";
 import { getPrimarySqlResult, serializeSqlResultAsCsv, serializeSqlResultAsJson, serializeSqlResultAsMarkdown } from "../src/features/database-explorer/sql-editor.ts";
 import { buildDeleteRowsQuery } from "../src/features/database-explorer/row-actions.ts";
 
@@ -37,7 +37,6 @@ test("lookup explícito não conecta projeto desconhecido e devolve cópia", () 
   assert.equal(getRegisteredDatabaseProject("ph-outlet")?.projectName, "PH Outlet");
   assert.equal(getRegisteredDatabaseProject("oficina-mais")?.projectName, "Oficina Mais");
   assert.equal(getRegisteredDatabaseProject("espaco-soni")?.projectName, "Espaço Soni");
-  assert.equal(getTableDataPolicy("espaco-soni", "public", "responsaveis"), null);
 });
 
 test("inventário público não contém campos de credencial", () => {
@@ -231,4 +230,14 @@ test("Explorador abre tabelas em Dados por padrão", () => {
   assert.match(page, /useState<ExplorerTab>\("data"\)/);
   assert.match(page, /setSelectedTableName\(`\$\{table\.schema\}\.\$\{table\.name\}`\); setTab\("data"\)/);
   assert.doesNotMatch(page, /setSelectedTableName\(`\$\{table\.schema\}\.\$\{table\.name\}`\); setTab\("structure"\)/);
+});
+
+test("Espaço Soni libera todas as 15 tabelas e colunas somente para leitura", () => {
+  const policies = getEspacoSoniDataPolicies();
+  assert.equal(policies.length, 15);
+  for (const item of policies) assert.equal(item.deleteEnabled, false);
+  assert.deepEqual(getTableDataPolicy("espaco-soni", "public", "responsaveis")?.columns, ["id", "nome", "cpf", "email", "celular", "cognito_sub", "criado_em"]);
+  assert.ok(getTableDataPolicy("espaco-soni", "public", "assinaturas")?.columns.includes("documento_hash"));
+  assert.ok(!getTableDataPolicy("espaco-soni", "public", "matriculas")?.columns.some((column) => column.includes("'")));
+  assert.equal(getTableDataPolicy("espaco-soni", "private", "alunos"), null);
 });
